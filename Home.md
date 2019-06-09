@@ -2,6 +2,15 @@
 
 ## Create Repo
 
+### Entrar al Repo
+![Entrar al repo](img/1.png)
+
+### Crear el repo
+![](img/2.png)
+
+### Obtener la ruta del repo para clonarlo
+![](img/3.png)
+
 ## Create Project
 ```
  mkdir  django_integration_log
