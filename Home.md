@@ -89,3 +89,51 @@ from integration.models import Integration
 class IntegrationAdmin(admin.ModelAdmin):
     pass
 ```
+
+## Probar en la interfaz
+Ingresa a localhost:8000/admin
+
+### Log In
+![Log In](img/4.png)
+
+### Agrega un registro de integracion
+![Log In](img/5.png)
+
+### Completa el formulario
+![Log In](img/6.png)
+
+### Verifica tu registro en la lista
+![Log In](img/7.png)
+
+### Agrega Modelo Integration Lines
+Integration/models.py
+
+```
+class IntegrationLines(models.Model):
+    """Integration Details"""
+
+    module_id = models.CharField(max_length=100)  #m2o hacia integration.module
+    repository_id = models.CharField(max_length=100)  #m2o hacia integration.repository
+    server_id = models.CharField(max_length=100)  #m2o hacia integration.server
+    db_id = models.CharField(max_length=100)  #m2o hacia integration.server.bd
+    description = models.TextField(max_length=100)
+    state = models.CharField(max_length=100,
+                             choices=[('draft', 'Draft'),
+                                      ('testing', 'Testing'),
+                                      ('confirmed', 'Confirmed'),
+                                      ('production', 'Production')])
+    validator_ids = models.CharField(max_length=100)  #m2m to users
+
+    def __str__(self):
+        return "{} - {}".format(self.module_id, self.state)
+```
+
+
+## Registrar el modelo en el admin
+En el archivo integration/admin.py incluir:
+
+```
+@admin.register(IntegrationLines)
+class IntegrationLines(admin.ModelAdmin):
+    pass
+```
