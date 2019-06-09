@@ -137,3 +137,62 @@ En el archivo integration/admin.py incluir:
 class IntegrationLines(admin.ModelAdmin):
     pass
 ```
+
+## Agregar otros modelos
+```
+class IntegrationModule(models.Model):
+
+    name = models.CharField(max_length=100)
+    author_id = models.CharField(max_length=100)  #m2o hacia res.partner
+    description = models.TextField()
+
+    def __str__(self):
+        return self.name
+
+class  IntegrationRepository(models.Model):
+
+    name = models.CharField(max_length=100)
+    description = models.TextField()
+
+    def __str__(self):
+        return self.name
+
+class  IntegrationServer(models.Model):
+
+    name =  models.CharField(max_length=100)
+    description =  models.TextField()
+
+    def __str__(self):
+        return self.name
+
+class  IntegrationServerDB(models.Model):
+
+    name =  models.CharField(max_length=100)
+    server_id = models.CharField(max_length=100)
+    description =  models.TextField()
+
+    def __str__(self):
+        return self.name
+```
+
+## Registrar los modelos
+En el archivo integration/admin.py incluir:
+
+```
+@admin.register(IntegrationModule)
+class IntegrationModuleAdmin(admin.ModelAdmin):
+    pass
+
+@admin.register(IntegrationRepository)
+class IntegrationRepositoryAdmin(admin.ModelAdmin):
+    pass
+
+@admin.register(IntegrationServer)
+class IntegrationServerAdmin(admin.ModelAdmin):
+    pass
+
+@admin.register(IntegrationServerDB)
+class IntegrationServerDBAdmin(admin.ModelAdmin):
+    pass
+
+```
